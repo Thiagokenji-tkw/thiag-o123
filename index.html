@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura Interativa: A Jornada do Desenvolvedor</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #1e293b;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      border: 1px solid #334155;
+    }
+
+    header h1 {
+      color: #38bdf8;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .historia {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      color: #e2e8f0;
+      min-height: 80px;
+    }
+
+    .opcoes-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-opcao {
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      text-align: left;
+    }
+
+    .btn-opcao:hover {
+      background-color: #0369a1;
+      transform: translateY(-2px);
+    }
+
+    .btn-opcao:active {
+      transform: translateY(0);
+    }
+
+    .btn-reiniciar {
+      margin-top: 20px;
+      background-color: #10b981;
+      text-align: center;
+    }
+
+    .btn-reiniciar:hover {
+      background-color: #059669;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container" id="app">
+    <header>
+      <h1>A Jornada do Código</h1>
+    </header>
+
+    <section class="historia" id="texto-historia">
+      <!-- O texto da história será inserido via JavaScript -->
+    </section>
+
+    <section class="opcoes-container" id="botoes-opcoes">
+      <!-- Os botões de escolha serão inseridos via JavaScript -->
+    </section>
+  </main>
+
+  <script>
+    const textoHistoria = document.getElementById('texto-historia');
+    const botoesOpcoes = document.getElementById('botoes-opcoes');
+
+    const passos = [
+      {
+        id: 0,
+        texto: "Você encontrou um repositório misterioso no GitHub com um erro crítico na linha 42. O que você faz?",
+        opcoes: [
+          { texto: "Usar o console.log() para depurar o código.", proximoPasso: 1 },
+          { texto: "Ignorar o erro e dar commit na main.", proximoPasso: 2 }
+        ]
+      },
+      {
+        id: 1,
+        texto: "Você descobre que o erro era uma variável indefinida! Ao corrigi-la, um portal se abre para o universo do Front-end. Qual caminho você escolhe?",
+        opcoes: [
+          { texto: "Dominar a estilização com CSS Flexbox e Grid.", proximoPasso: 3 },
+          { texto: "Manipular o DOM usando JavaScript puro.", proximoPasso: 4 }
+        ]
+      },
+      {
+        id: 2,
+        texto: "A aplicação quebrou em produção! O servidor caiu e os usuários estão em pânico. Fim de jogo.",
+        opcoes: [
+          { texto: "Tentar novamente desde o início.", proximoPasso: 0 }
+        ]
+      },
+      {
+        id: 3,
+        texto: "Sua interface ficou incrível, responsiva e acessível! Você se tornou um mestre da estilização web. Parabéns, você venceu o desafio!",
+        opcoes: [
+          { texto: "Jogar novamente.", proximoPasso: 0 }
+        ]
+      },
+      {
+        id: 4,
+        texto: "Você criou interações dinâmicas incríveis e dominou o addEventListener e o forEach! Parabéns, você se tornou um desenvolvedor Front-end completo!",
+        opcoes: [
+          { texto: "Jogar novamente.", proximoPasso: 0 }
+        ]
+      }
+    ];
+
+    function mostrarPasso(index) {
+      const passoAtual = passos[index];
+      textoHistoria.innerText = passoAtual.texto;
+      
+      // Limpa os botões anteriores
+      botoesOpcoes.innerHTML = '';
+
+      // Utiliza forEach para criar os botões dinamicamente
+      passoAtual.opcoes.forEach(opcao => {
+        const botao = document.createElement('button');
+        botao.innerText = opcao.texto;
+        botao.classList.add('btn-opcao');
+        botao.setAttribute('data-proximo', opcao.proximoPasso);
+
+        // Adiciona evento de clique a cada botão
+        botao.addEventListener('click', (event) => {
+          const proximoId = parseInt(event.target.getAttribute('data-proximo'));
+          mostrarPasso(proximoId);
+        });
+
+        botoesOpcoes.appendChild(botao);
+      });
+    }
+
+    // Inicia a aventura no passo zero
+    mostrarPasso(0);
+  </script>
+</body>
+</html>
